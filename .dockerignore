@@ -1,0 +1,32 @@
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# OS / editor files
+.DS_Store
+**/.DS_Store
+.idea
+.vscode
+*.swp
+
+# Dependencies and logs
+node_modules
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# Temporary test / build artifacts
+_test.html
+_mobile.html
+dist
+build
+
+# Local environment files (not needed inside the runtime image)
+.env
+.env.local
+.env.*.local
+
+# Documentation (image only needs index.html and nginx.conf)
+*.md
+README*

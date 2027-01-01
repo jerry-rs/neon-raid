@@ -1,0 +1,42 @@
+# ============================================================
+# Neon Raid -- Docker Compose Orchestration
+# Start: docker compose up -d --build
+# URL:   http://localhost:8080 (change port via WEB_PORT in .env)
+# ============================================================
+
+# Fixed Compose project name (sets default network/container prefix instead of using directory name)
+name: neon-raid
+
+services:
+  neon-raid:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        # Uses Docker Hub by default; override in .env if using a mirror, e.g.:
+        # NGINX_IMAGE=docker.m.daocloud.io/library/nginx:1.27-alpine
+        NGINX_IMAGE: ${NGINX_IMAGE:-nginx:1.27-alpine}
+    image: neon-raid:latest
+    container_name: neon-raid
+    ports:
+      # Host port:container port 80; defaults to 8080 when WEB_PORT is unset
+      - "${WEB_PORT:-8080}:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    # When deploying behind a reverse proxy (Traefik / Nginx Proxy Manager),
+    # uncomment below to attach to its network and remove the ports mapping.
+    # networks:
+    #   - web
+    # labels:
+    #   - "traefik.enable=true"
+    #   - "traefik.http.routers.neonraid.rule=Host(`game.example.com`)"
+    #   - "traefik.http.services.neonraid.loadbalancer.server.port=80"
+
+# networks:
+#   web:
+#     external: true
